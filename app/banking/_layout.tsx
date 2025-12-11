@@ -1,6 +1,4 @@
-import { colors } from "@/constants/Colors";
-import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
-import { Image } from "expo-image";
+import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { Stack } from "expo-router";
 import { useColorScheme } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -13,6 +11,8 @@ export default function HomeLayout() {
   const isGlassAvailable = isLiquidGlassAvailable();
   const blurEffect =
     theme === "dark" ? "systemMaterialDark" : "systemMaterialLight";
+
+  //TODO: Header left profile icon
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -28,29 +28,7 @@ export default function HomeLayout() {
             unstable_headerLeftItems: () => [
               {
                 type: "custom",
-                element: (
-                  <GlassView
-                    style={{
-                      marginLeft: 20,
-                      width: 45,
-                      height: 45,
-                      borderRadius: 22.5,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      backgroundColor: colors.glassView,
-                    }}
-                    isInteractive={true}
-                  >
-                    <Image
-                      source={{ uri: IMAGE_URI }}
-                      style={{
-                        width: 36,
-                        height: 36,
-                        borderRadius: 18,
-                      }}
-                    />
-                  </GlassView>
-                ),
+                element: <></>,
                 hidesSharedBackground: true,
               },
             ],

@@ -1,6 +1,4 @@
-import { CARD_HEIGHT, CARD_WIDTH } from "@/constants/cards";
-import { GlassView } from "expo-glass-effect";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet } from "react-native";
 
 type FilledCardProps = {
   id: number;
@@ -16,41 +14,8 @@ export function FilledCard({
   active,
   onPress,
 }: FilledCardProps) {
-  return (
-    <TouchableOpacity
-      activeOpacity={0.9}
-      onPress={onPress}
-      style={[
-        styles.cardTouchable,
-        {
-          transform: [{ scale: active ? 1 : 0.85 }],
-          opacity: active ? 1 : 0.85,
-        },
-      ]}
-    >
-      <GlassView
-        glassEffectStyle="clear"
-        style={{
-          borderRadius: 20,
-          padding: 24,
-          justifyContent: "space-between",
-          backgroundColor: color,
-          width: CARD_WIDTH,
-          height: CARD_HEIGHT,
-        }}
-      >
-        <View style={styles.cardHeader}>
-          <Text style={styles.cardType}>CARD</Text>
-          <View style={styles.cardChip} />
-        </View>
-
-        <View style={styles.cardFooter}>
-          <Text style={styles.cardNumberLabel}>Card number</Text>
-          <Text style={styles.cardNumber}>{number}</Text>
-        </View>
-      </GlassView>
-    </TouchableOpacity>
-  );
+  //TODO: Filled card component
+  return <></>;
 }
 
 const styles = StyleSheet.create({

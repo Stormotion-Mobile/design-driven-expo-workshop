@@ -1,5 +1,6 @@
 import {
   ContentUnavailableView,
+  Gauge,
   HStack,
   Picker,
   Section,
@@ -7,15 +8,19 @@ import {
   Text,
   VStack,
 } from "@expo/ui/swift-ui";
-import { foregroundStyle } from "@expo/ui/swift-ui/modifiers";
+import { foregroundStyle, frame } from "@expo/ui/swift-ui/modifiers";
 import React, { use } from "react";
 import { AppContext } from "./AppContext";
 import { AppState } from "./types";
 
 export function TaskManagementSection() {
   const { tasks, toggleTask, taskFilter, setTaskFilter } = use(
-    AppContext
+    AppContext,
   ) as AppState;
+
+  const completedTasks = tasks.filter((t) => t.completed).length;
+  const totalTasks = tasks.length;
+  const completionRate = totalTasks > 0 ? completedTasks / totalTasks : 0;
 
   const filterOptions = ["all", "pending", "completed"];
   const filterIndex = filterOptions.indexOf(taskFilter);
@@ -42,13 +47,33 @@ export function TaskManagementSection() {
 
   return (
     <Section title="✅ Task Management">
+      <VStack spacing={12}>
+        <Text size={16}>Task Completion Metrics</Text>
+        <HStack spacing={16}>
+          <Gauge
+            current={{
+              value: completionRate,
+              label: `${Math.round(completionRate * 100)}%`,
+            }}
+            modifiers={[frame({ width: 100, height: 100 })]}
+            color="green"
+            type="circular"
+          />
+          <VStack spacing={4} alignment="leading">
+            <Text size={14}>Completion Rate</Text>
+            <Text size={12} modifiers={[foregroundStyle("gray")]}>
+              {`${completedTasks} of ${totalTasks} completed`}
+            </Text>
+          </VStack>
+        </HStack>
+      </VStack>
       <Picker
         label="Filter Tasks"
         options={filterOptions}
         selectedIndex={filterIndex}
         onOptionSelected={({ nativeEvent: { index } }) => {
           setTaskFilter(
-            filterOptions[index] as "all" | "pending" | "completed"
+            filterOptions[index] as "all" | "pending" | "completed",
           );
         }}
         variant="segmented"
@@ -57,7 +82,7 @@ export function TaskManagementSection() {
       {filteredTasks.length === 0 ? (
         <ContentUnavailableView
           title="No tasks found"
-          systemImage="checkmark.circle"
+          systemImage="tray.fill"
           description={`No ${taskFilter} tasks at the moment`}
         />
       ) : (

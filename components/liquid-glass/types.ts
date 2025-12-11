@@ -64,6 +64,9 @@ export interface AppState {
   showLegend: boolean;
   setShowLegend: (show: boolean) => void;
 
+  activeIndex: number;
+  setActiveIndex: (id: number) => void;
+
   // Context menu states
   contextMenuStates: Record<string, boolean>;
   updateContextMenuState: (key: string, value: boolean) => void;

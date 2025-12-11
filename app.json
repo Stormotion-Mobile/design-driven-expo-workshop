@@ -9,7 +9,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.betoatexpo.expo-ui-playground",
+      "bundleIdentifier": "workdshop-sdk55",
       "appleTeamId": "T2A8YY9YDW",
       "icon": "./assets/icon.icon"
     },
@@ -19,7 +19,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.betoatexpo.expouiplayground"
+      "package": "workdshop-sdk55"
     },
     "web": {
       "bundler": "metro",

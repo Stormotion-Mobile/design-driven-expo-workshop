@@ -53,7 +53,7 @@ export const initialProfile: UserProfile = {
   name: "Beto",
   username: "@betomoedano",
   avatar: "person.fill",
-  theme: "#4A90E2",
+  theme: "#e28c4aff",
   profileImageSize: "medium",
 };
 
@@ -97,23 +97,24 @@ export const initialContextMenuStates = {
 
 // Provider component
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [profile, setProfile] = useState<UserProfile>(initialProfile);
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [settings, setSettings] = useState<AppSettings>(initialSettings);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [taskFilter, setTaskFilter] = useState<"all" | "pending" | "completed">(
-    "all"
+    "all",
   );
   const [productivityScore, setProductivityScore] = useState(0.75);
   const [focusLevel, setFocusLevel] = useState(0.6);
   const [chartType, setChartType] = useState<ChartType>("line");
   const [chartData, setChartData] = useState<ChartDataPoint[]>(
-    productivityChartData
+    productivityChartData,
   );
   const [showGrid, setShowGrid] = useState(true);
   const [showLegend, setShowLegend] = useState(false);
   const [contextMenuStates, setContextMenuStates] = useState(
-    initialContextMenuStates
+    initialContextMenuStates,
   );
 
   const updateProfile = (updates: Partial<UserProfile>) => {
@@ -132,8 +133,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toggleTask = (id: number) => {
     setTasks((prev) =>
       prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
     );
   };
 
@@ -176,6 +177,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setShowLegend,
     contextMenuStates,
     updateContextMenuState,
+    activeIndex,
+    setActiveIndex,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

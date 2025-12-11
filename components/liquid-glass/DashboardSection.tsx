@@ -33,28 +33,6 @@ export function DashboardSection() {
   return (
     <Section title="📊 Performance Dashboard">
       <VStack spacing={20}>
-        {/* Task Metrics Row */}
-        <VStack spacing={12}>
-          <Text size={16}>Task Completion Metrics</Text>
-          <HStack spacing={16}>
-            <Gauge
-              current={{
-                value: completionRate,
-                label: `${Math.round(completionRate * 100)}%`,
-              }}
-              modifiers={[frame({ width: 100, height: 100 })]}
-              color="green"
-              type="circular"
-            />
-            <VStack spacing={4} alignment="leading">
-              <Text size={14}>Completion Rate</Text>
-              <Text size={12} modifiers={[foregroundStyle("gray")]}>
-                {`${completedTasks} of ${totalTasks} completed`}
-              </Text>
-            </VStack>
-          </HStack>
-        </VStack>
-
         {/* Gauge Variants Showcase */}
         <VStack spacing={12}>
           <Text size={16}>Gauge Component Variants</Text>

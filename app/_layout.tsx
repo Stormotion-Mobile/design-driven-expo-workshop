@@ -7,13 +7,13 @@ export default function TabLayout() {
         <Label>Home</Label>
         <Icon sf="house.fill" drawable="custom_android_drawable" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="basic">
-        <Label>Basic</Label>
+      <NativeTabs.Trigger name="settings">
+        <Label>Charts</Label>
         <Icon sf="laser.burst" drawable="custom_android_drawable" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="settings" role="search">
-        <Icon sf="gear" drawable="custom_settings_drawable" />
-        <Label>Settings</Label>
+      <NativeTabs.Trigger name="banking">
+        <Label>Banking</Label>
+        <Icon sf="wallet.bifold" drawable="custom_android_drawable" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );
